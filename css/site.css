@@ -33,7 +33,7 @@
 
   --measure: 38rem;
   --book-w: 1260px;
-  --void: #0c0803;
+  --void: #070a13;        /* the painted key art's night blue (was the start menu's warm #0c0803) */
   --gutter: 16px;
 
   --leather-bg:
@@ -57,7 +57,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 50% 40%, rgba(201, 162, 39, 0.10), transparent 62%),
+    radial-gradient(ellipse at 50% 22%, rgba(201, 162, 39, 0.11), transparent 58%),
+    radial-gradient(ellipse at 50% 60%, rgba(40, 62, 110, 0.16), transparent 70%),
     radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.55)),
     var(--void);
   background-attachment: fixed;
@@ -136,9 +137,10 @@ a { color: inherit; }
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 0 28px rgba(201, 162, 39, 0.18);
 }
 
-/* The banner: the store's key art (the C12 heavens over an unsettled horizon) edge to edge across the top of the
-   book, the title on its night sky as on the Steam capsule, its foot sinking into the leather. The tooled frame
-   starts under it and holds the tagline. */
+/* The banner: the painted key art (Martín's, 2026-12: five gods over the globe) edge to edge across the top of the
+   book, its foot sinking into the leather late enough to keep the globe's limb. The title (the Steam library logo)
+   sits low on the globe's night side, as on the capsule, so it never covers a god. The tooled frame starts under it
+   and holds the tagline. */
 .cover-banner {
   position: relative;
   margin: calc(-1 * clamp(16px, 3vw, 36px)) calc(-1 * var(--gutter)) 0;   /* out to the book's edge, over .cover's padding */
@@ -147,62 +149,22 @@ a { color: inherit; }
 }
 .cover-banner picture img {
   width: 100%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
-          mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+          mask-image: linear-gradient(to bottom, #000 80%, transparent);
 }
 .banner-title {
   position: absolute;
   left: 0;
   right: 0;
-  top: 4%;
+  bottom: 1%;
   text-align: center;
-  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.8), 0 0 30px rgba(12, 8, 3, 0.9);
 }
-
-/* The painted key art (Martín's, 2026-12): the five gods over the globe; the title sits low on the globe's night
-   side, as on the Steam capsule, so it never covers a god. The painting's foot sinks into the leather later than
-   the old banner's did, to keep the globe's limb. */
-.art-new img {
-  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
-          mask-image: linear-gradient(to bottom, #000 80%, transparent);
-}
-.art-new ~ .art-old { display: none; }
-.art-new ~ .banner-title { top: auto; bottom: 1%; }
 .title-logo { width: min(44%, 560px); height: auto; margin: 0 auto; filter: drop-shadow(0 2px 10px rgba(5, 8, 16, 0.7)); }
-.title-text { display: none; }
-
-/* The firmament takes the painting's night: a deep blue void, the gold aura kept. */
-:root { --void: #070a13; }
-body {
-  background:
-    radial-gradient(ellipse at 50% 22%, rgba(201, 162, 39, 0.11), transparent 58%),
-    radial-gradient(ellipse at 50% 60%, rgba(40, 62, 110, 0.16), transparent 70%),
-    radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.55)),
-    var(--void);
-  background-attachment: fixed;
-}
 
 /* The rivals: two plates side by side, one caption under both. */
 .diptych { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 2vw, 22px); }
 .diptych figcaption { grid-column: 1 / -1; margin-top: 4px; }
 
-/* ── MOCKUP ONLY (js/mockup-knobs.js): the knobs flip these classes on <html>. Remove with the panel. ── */
-html.k-text .title-logo { display: none; }
-html.k-text .title-text { display: inline; }
-html.k-old .art-new { display: none; }
-html.k-old .art-old { display: block; }
-html.k-old .banner-title { top: 4%; bottom: auto; }
-html.k-old .title-logo { display: none; }
-html.k-old .title-text { display: inline; }
-html.k-warm { --void: #0c0803; }
-html.k-warm body {
-  background:
-    radial-gradient(ellipse at 50% 40%, rgba(201, 162, 39, 0.10), transparent 62%),
-    radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.55)),
-    var(--void);
-  background-attachment: fixed;
-}
-html.k-norivals .diptych { display: none; }
 .cover-banner + .cover-frame { margin-top: calc(-1 * clamp(20px, 4vw, 60px)); padding-top: clamp(4px, 2vw, 20px); }
 .cover-banner + .cover-frame .tagline { margin-top: 0; }
 
@@ -679,7 +641,7 @@ html.k-norivals .diptych { display: none; }
   .tagline { font-size: 1.2rem; line-height: 1.55; }
   .cover-banner { margin: -12px -6px 0; }
   .title-logo { width: 86%; }
-  .art-new ~ .banner-title { bottom: 4%; }
+  .banner-title { bottom: 4%; }
   .diptych { grid-template-columns: 1fr; }
   .sheet { margin-left: 8px; margin-right: 8px; }
   .leaf p { hyphens: auto; }
