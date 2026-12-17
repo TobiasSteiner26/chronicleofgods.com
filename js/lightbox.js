@@ -64,7 +64,7 @@ if (box && typeof box.showModal === 'function') {
   }
 
   // A looping video given controls (reduced motion) keeps its own click: it plays and pauses.
-  const targets = [...document.querySelectorAll('.cover-banner img, .plate .pic > img, .plate .pic > video, .town-card-land, .town-card-img')]
+  const targets = [...document.querySelectorAll('.cover-banner picture img,.plate .pic > img, .plate .pic > video, .town-card-land, .town-card-img')]
     .filter((el) => !(el.tagName === 'VIDEO' && el.controls))
   for (const el of targets) {
     el.tabIndex = 0
